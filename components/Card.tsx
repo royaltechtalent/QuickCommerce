@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import ImageDynamic from './ImageDynamic';
+import ImageServer from '@/components/ImageServer';
 
 import { simplifiedProduct } from '@/app/interface';
 
@@ -7,14 +7,14 @@ interface CardProps {
   product: simplifiedProduct;
 }
 
-export const Card = ({ product }: CardProps) => {
+const Card = ({ product }: CardProps) => {
   return (
     <Link
       href={`product/${product.slug}`}
       className='group relative overflow-hidden rounded-md border'
     >
       <div className='lg:h-70 aspect-square w-full overflow-hidden p-1'>
-        <ImageDynamic
+        <ImageServer
           src={product.imageUrl}
           alt={product.name}
           className='h-full w-full object-contain object-center group-hover:opacity-75'
@@ -36,3 +36,5 @@ export const Card = ({ product }: CardProps) => {
     </Link>
   );
 };
+
+export default Card;
